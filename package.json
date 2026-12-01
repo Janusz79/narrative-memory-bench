@@ -1,0 +1,18 @@
+{
+  "name": "narrative-memory-bench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The same AI game master's memory in Postgres, Neo4j and Oxigraph: a benchmark on a synthetic tabletop RPG campaign",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "bench": "node --max-old-space-size=14000 bench.mjs",
+    "smoke": "node bench.mjs smoke --small --vectors fake --skip-tokens --skip-cold --skip-concurrency --runs 3 --engines postgres,neo4j,oxigraph"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.105.0",
+    "neo4j-driver": "^6.2.0",
+    "pg": "^8.16.3"
+  }
+}

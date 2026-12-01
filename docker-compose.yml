@@ -1,0 +1,47 @@
+# The three servers of round 5, with the same memory for all: a 4 GB limit
+# per container.
+# - Postgres: JIT off from the start, shared_buffers 1 GB, 1 GB of shared
+#   memory (Docker's default is 64 MB, and building the HNSW index fails).
+# - Neo4j: 1 GB heap and 2 GB page cache.
+# - Oxigraph: the SPARQL server, with RocksDB on disk.
+#
+#   docker compose up -d
+#   docker compose stop
+name: memory-bench
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg18-trixie
+    container_name: memory-bench-postgres
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_DB: bench
+      POSTGRES_HOST_AUTH_METHOD: trust
+    command: >-
+      postgres -c shared_buffers=1GB -c effective_cache_size=3GB -c work_mem=64MB -c maintenance_work_mem=512MB
+      -c jit=off -c max_parallel_maintenance_workers=0 -c max_wal_size=4GB
+    shm_size: 1g
+    mem_limit: 4g
+    ports: ['127.0.0.1:56432:5432']
+    volumes: ['pgdata:/var/lib/postgresql']
+  neo4j:
+    image: neo4j:2026.10.1-community
+    container_name: memory-bench-neo4j
+    environment:
+      NEO4J_AUTH: none
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_heap_initial__size: 1G
+      NEO4J_server_memory_pagecache_size: 2G
+    mem_limit: 4g
+    ports: ['127.0.0.1:56474:7474', '127.0.0.1:56687:7687']
+    volumes: ['neodata:/data']
+  oxigraph:
+    image: oxigraph/oxigraph:0.5.13
+    container_name: memory-bench-oxigraph
+    command: serve --location /data --bind 0.0.0.0:7878
+    mem_limit: 4g
+    ports: ['127.0.0.1:56878:7878']
+    volumes: ['oxidata:/data']
+volumes:
+  pgdata:
+  neodata:
+  oxidata:
