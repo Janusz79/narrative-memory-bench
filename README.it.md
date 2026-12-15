@@ -4,7 +4,7 @@
 
 *[Read in English](README.md)*
 
-Sto costruendo MythOS, uno strumento per i gruppi di gioco di ruolo da tavolo in cui un'intelligenza artificiale aiuta il master. Per servire a qualcosa, l'AI deve avere una memoria, e non una qualsiasi. Un personaggio deve sapere solo quello che ha visto, sentito o che gli hanno raccontato. Il master vede tutto. E la "verità" del mondo è ancora un'altra cosa.
+Sto costruendo TellMaster, uno strumento per i gruppi di gioco di ruolo da tavolo in cui un'intelligenza artificiale aiuta il master. Per servire a qualcosa, l'AI deve avere una memoria, e non una qualsiasi. Un personaggio deve sapere solo quello che ha visto, sentito o che gli hanno raccontato. Il master vede tutto. E la "verità" del mondo è ancora un'altra cosa.
 
 Una memoria così somiglia a un grafo, quindi pensavo che mi servisse un database a grafo. Prima di scegliere ho costruito lo stesso modello in più database e ho fatto a tutti le stesse domande, sulla stessa campagna sintetica. Questo repository è il giro 5 di quel banco di prova, quello su cui ho deciso.
 

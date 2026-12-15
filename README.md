@@ -4,7 +4,7 @@
 
 *[Leggi in italiano](README.it.md)*
 
-I'm building MythOS, a tool for tabletop role-playing groups where an AI helps the game master. To be useful, the AI needs a memory, and not just any memory. A player character should only know what they've seen, heard or been told. The GM sees everything. And the "truth" of the world is a separate thing again.
+I'm building TellMaster, a tool for tabletop role-playing groups where an AI helps the game master. To be useful, the AI needs a memory, and not just any memory. A player character should only know what they've seen, heard or been told. The GM sees everything. And the "truth" of the world is a separate thing again.
 
 That kind of memory looks like a graph, so I assumed I'd need a graph database. Before choosing, I built the same memory model in several databases and asked all of them the same questions on the same synthetic campaign. This repo is round 5 of that benchmark, the one the decision was based on.
 
